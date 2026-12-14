@@ -1,0 +1,20 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20     # needed for the Swagger "Authorize" login form
+
+# Validation and settings
+pydantic==2.10.4
+pydantic-settings==2.7.0
+email-validator==2.2.0
+
+# Database (MongoDB Atlas)
+pymongo==4.13.2
+
+# Security
+bcrypt==4.2.1
+PyJWT==2.10.1
+
+# Testing
+pytest==8.3.4
+httpx==0.28.1

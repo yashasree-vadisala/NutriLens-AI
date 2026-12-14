@@ -1,0 +1,26 @@
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# AI model files and datasets (too big for Git)
+ai-model/weights/*
+!ai-model/weights/.gitkeep
+ai-model/datasets/raw/
+*.pt
+*.onnx
+
+# OS / editor
+.DS_Store
+.vscode/
