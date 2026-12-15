@@ -26,3 +26,10 @@ export function PublicOnlyRoute() {
   if (user) return <Navigate to="/app" replace />
   return <Outlet />
 }
+
+// Logged-in users who have not finished onboarding are sent to the onboarding wizard.
+export function OnboardedRoute() {
+  const { user } = useAuth()
+  if (!user?.onboarding_complete) return <Navigate to="/onboarding" replace />
+  return <Outlet />
+}

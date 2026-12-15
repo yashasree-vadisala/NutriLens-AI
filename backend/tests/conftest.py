@@ -21,8 +21,9 @@ class FakeCollection:
         self.docs = []
 
     async def insert_one(self, doc):
-        if "email" in doc and any(d["email"] == doc["email"] for d in self.docs):
-            raise DuplicateKeyError("duplicate email")
+        for unique_field in ("email", "user_id"):
+            if unique_field in doc and any(d.get(unique_field) == doc[unique_field] for d in self.docs):
+                raise DuplicateKeyError(f"duplicate {unique_field}")
         doc["_id"] = ObjectId()
         self.docs.append(dict(doc))
         return type("Result", (), {"inserted_id": doc["_id"]})()
@@ -32,6 +33,15 @@ class FakeCollection:
             if all(d.get(k) == v for k, v in query.items()):
                 return dict(d)
         return None
+
+
+    async def update_one(self, query, update):
+        for d in self.docs:
+            if all(d.get(k) == v for k, v in query.items()):
+                d.update(update.get("$set", {}))
+                for key, item in update.get("$push", {}).items():
+                    d.setdefault(key, []).append(item)
+                return
 
 
 class FakeDB:

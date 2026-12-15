@@ -4,6 +4,7 @@ from fastapi.security import OAuth2PasswordBearer
 
 from app.core.security import decode_access_token
 from app.database.client import get_db
+from app.database.repositories.profiles import ProfileRepository
 from app.database.repositories.users import UserRepository
 
 # tokenUrl makes the "Authorize" button in /docs work.
@@ -12,6 +13,10 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
 
 def get_user_repo(db=Depends(get_db)) -> UserRepository:
     return UserRepository(db)
+
+
+def get_profile_repo(db=Depends(get_db)) -> ProfileRepository:
+    return ProfileRepository(db)
 
 
 async def get_current_user(

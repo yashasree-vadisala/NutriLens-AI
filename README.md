@@ -3,7 +3,7 @@
 AI-powered food recognition and personalised nutrition analysis, focused on Indian cuisine.
 
 ## Status
-Milestones 1-2 complete: design system, responsive shell, FastAPI backend, MongoDB Atlas, register/login with JWT.
+Milestones 1-3 complete: design system, FastAPI + MongoDB Atlas, JWT auth, onboarding, BMI and nutrition targets, profile page.
 
 ## Run the backend
 ```bash

@@ -29,7 +29,7 @@ export default function Register() {
     setSubmitting(true)
     try {
       await register(form.email.trim(), form.password)
-      navigate('/app', { replace: true }) // Milestone 3 will send new users to onboarding here
+      navigate('/app', { replace: true }) // new users are redirected to /onboarding by OnboardedRoute
     } catch (err) {
       setServerError(err.message)
     } finally {

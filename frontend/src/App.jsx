@@ -3,11 +3,13 @@ import AppLayout from './layouts/AppLayout'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import Onboarding from './pages/Onboarding'
+import Profile from './pages/Profile'
 import DesignSystem from './pages/DesignSystem'
 import Dashboard from './pages/Dashboard'
 import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
-import { ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards'
+import { OnboardedRoute, ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards'
 import { NAV_ITEMS } from './utils/navigation'
 
 export default function App() {
@@ -22,12 +24,17 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/app" element={<AppLayout />}>
-          <Route index element={<Dashboard />} />
-          {/* Every other nav item is a placeholder until its milestone */}
-          {NAV_ITEMS.filter((i) => i.key !== 'dashboard').map((item) => (
-            <Route key={item.key} path={item.path.replace('/app/', '')} element={<ComingSoon item={item} />} />
-          ))}
+        <Route path="/onboarding" element={<Onboarding />} />
+
+        <Route element={<OnboardedRoute />}>
+          <Route path="/app" element={<AppLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="profile" element={<Profile />} />
+            {/* Every other nav item is a placeholder until its milestone */}
+            {NAV_ITEMS.filter((i) => !['dashboard', 'profile'].includes(i.key)).map((item) => (
+              <Route key={item.key} path={item.path.replace('/app/', '')} element={<ComingSoon item={item} />} />
+            ))}
+          </Route>
         </Route>
       </Route>
 

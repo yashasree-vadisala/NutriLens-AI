@@ -37,3 +37,6 @@ class UserRepository:
         except (InvalidId, TypeError):
             return None
         return await self.col.find_one({"_id": oid})
+
+    async def set_onboarding_complete(self, user_id: ObjectId) -> None:
+        await self.col.update_one({"_id": user_id}, {"$set": {"onboarding_complete": True}})

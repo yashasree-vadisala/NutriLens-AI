@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import get_settings
 from app.database import client as db_client
 from app.database.indexes import ensure_indexes
-from app.routes import auth, health
+from app.routes import auth, health, profile
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(name)s  %(message)s")
 
@@ -25,7 +25,7 @@ settings = get_settings()
 app = FastAPI(
     title=settings.app_name,
     description="Backend for NutriLens AI: AI-powered food recognition and personalised nutrition analysis.",
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan,
 )
 
@@ -40,6 +40,7 @@ app.add_middleware(
 
 app.include_router(health.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
+app.include_router(profile.router, prefix="/api")
 
 
 @app.get("/", include_in_schema=False)

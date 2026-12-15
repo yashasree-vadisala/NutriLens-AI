@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { LogOut, MoreHorizontal, X } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { useProfile } from '../../context/ProfileContext'
 import { NAV_ITEMS, MOBILE_PRIMARY_KEYS } from '../../utils/navigation'
 import { cn } from '../../utils/cn'
 
@@ -10,6 +11,7 @@ import { cn } from '../../utils/cn'
 export default function MobileNav() {
   const [moreOpen, setMoreOpen] = useState(false)
   const { user, logout } = useAuth()
+  const { profile } = useProfile()
   const location = useLocation()
 
   // Close the sheet whenever the page changes.
@@ -87,7 +89,7 @@ export default function MobileNav() {
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-sand-200 pt-4">
-                <p className="min-w-0 truncate text-sm text-sand-500">{user?.email}</p>
+                <p className="min-w-0 truncate text-sm text-sand-500">{profile?.name || user?.email}</p>
                 <button
                   type="button" onClick={logout}
                   className="flex h-10 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-medium text-sand-700 hover:bg-sand-100"

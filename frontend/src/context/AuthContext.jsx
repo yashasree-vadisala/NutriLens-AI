@@ -34,7 +34,13 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => startSession(await authService.login(email, password))
   const register = async (email, password) => startSession(await authService.register(email, password))
 
-  const value = useMemo(() => ({ user, loading, login, register, logout }), [user, loading, logout])
+  // Re-fetch the user (e.g. after onboarding flips `onboarding_complete`).
+  const refreshUser = useCallback(async () => setUser(await authService.me()), [])
+
+  const value = useMemo(
+    () => ({ user, loading, login, register, logout, refreshUser }),
+    [user, loading, logout, refreshUser],
+  )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 

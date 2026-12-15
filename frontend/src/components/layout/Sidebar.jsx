@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { LogOut } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { useProfile } from '../../context/ProfileContext'
 import { NAV_ITEMS } from '../../utils/navigation'
 import { cn } from '../../utils/cn'
 import Logo from './Logo'
@@ -8,6 +9,7 @@ import Logo from './Logo'
 // Desktop navigation (shown from the `lg` breakpoint upward).
 export default function Sidebar() {
   const { user, logout } = useAuth()
+  const { profile } = useProfile()
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-sand-200 bg-white lg:flex">
       <div className="px-6 py-6">
@@ -32,7 +34,7 @@ export default function Sidebar() {
         ))}
       </nav>
       <div className="border-t border-sand-200 p-3">
-        <p className="truncate px-3 pb-2 text-xs text-sand-500" title={user?.email}>{user?.email}</p>
+        <p className="truncate px-3 pb-2 text-xs text-sand-500" title={user?.email}>{profile?.name || user?.email}</p>
         <button
           type="button" onClick={logout}
           className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-sand-600 hover:bg-sand-100 hover:text-sand-900"
